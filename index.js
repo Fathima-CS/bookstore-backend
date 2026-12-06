@@ -23,11 +23,10 @@ bookstoreServer.use('/uploads',express.static(path.join(__dirname,'uploads')))
 // Routes
 bookstoreServer.use(route)
 
-const PORT=3000
-bookstoreServer.listen(PORT,()=>
-{
-    console.log("BookStore Server Started");
+const PORT = process.env.PORT || 3000
 
+bookstoreServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Bookstore server started at port ${PORT}`)
 })
 bookstoreServer.get('/',(req,res)=>
 {
