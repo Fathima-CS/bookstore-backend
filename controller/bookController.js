@@ -225,8 +225,8 @@ exports.bookPaymentController =async(req,res)=>
          
 
 const session = await stripe.checkout.sessions.create({
-  success_url: 'http://localhost:5173/user/payment-success',
-  cancel_url: 'http://localhost:5173/user/payment-error',
+  success_url: 'https://bookstore-frontend-nu.vercel.app/user/payment-success',
+  cancel_url: 'https://bookstore-frontend-nu.vercel.app/user/payment-error',
     metadata: {
     bookId: bookDetails._id.toString(),
     buyerEmail: email
