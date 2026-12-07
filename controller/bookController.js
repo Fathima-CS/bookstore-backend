@@ -225,10 +225,8 @@ exports.bookPaymentController =async(req,res)=>
          
 
 const session = await stripe.checkout.sessions.create({
- 
-success_url: 'https://bookstore-frontend-frmw.onrender.com/user/payment-success',
-cancel_url: 'https://bookstore-frontend-frmw.onrender.com/user/payment-error',
-
+  success_url: 'http://localhost:5173/user/payment-success',
+  cancel_url: 'http://localhost:5173/user/payment-error',
     metadata: {
     bookId: bookDetails._id.toString(),
     buyerEmail: email
